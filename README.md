@@ -1,75 +1,91 @@
-# Talo · Career workspace
+<p align="center">
+  <img src="./lab/src/talo.svg" width="64" height="64" alt="">
+</p>
+<h1 align="center">Talo</h1>
+<p align="center">
+  Build a resume for each role, track your applications, and know when to follow up.
+</p>
+<p align="center">
+  <a href="https://talo-seven.vercel.app/"><strong>Open Talo</strong></a> &nbsp;·&nbsp;
+  <a href="https://talo-seven.vercel.app/#/demo/dashboard"><strong>Explore the demo</strong></a> &nbsp;·&nbsp;
+  <a href="#run-locally">Run locally</a> &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a>
+</p>
 
-Talo 1.1.0 brings the job tracker and Resume Lab into one workspace. The React app in `lab/` includes a landing page, an isolated demo, a dashboard, an application board, contacts, follow-ups, a resume library and settings. The editor remains available as a separate React component. The outer project hosts the same app with account storage and authenticated downloads.
+## How Talo works
 
-**Upgrade my resume** opens Resume Lab. **Track applications** opens the application tracker. New visitors to the Google build return to the section they chose after sign-in. **Get started** opens the dashboard. Choose a career stage, industry and weekly goal in **Settings**. **Explore demo** opens fictional examples in the current tab's session storage. Closing the demo returns to the landing page. Its edits remain separate from personal records. The demo never writes examples into the account database.
+Talo is a job search workspace for students and professionals. Each application keeps the job description, recruiter, next step, and **the exact resume you sent** together. You can tailor a new draft tomorrow and still pull up the version an interviewer has in front of them.
 
-## Deploy to Vercel
+**Try it in the [demo](https://talo-seven.vercel.app/#/demo/dashboard).** Hover over or tap **Offers** in the application funnel. Open a company to see the role, draft a reply, or set a follow-up. Then open **Applications → Focus** to see which tasks need attention first. The demo uses fictional records in a separate tab session.
 
-Import this repository at its root. The root `vercel.json` builds the standalone app in `lab/` and publishes only `lab/dist/`. Use Node 24. No hosted identity or database is required. This deployment stores workspace data in the current browser, with a separate sample session in **Explore demo**. Download JSON backups before clearing browser data. The Google and private site servers below are separate targets, excluded from Vercel.
+| Feature | What you can do |
+| --- | --- |
+| [Resume Lab](https://talo-seven.vercel.app/#/editor) | Import a text-based PDF, DOCX, or TXT file, choose from nine templates, reorder sections, and export a selectable PDF. |
+| Resume review | Check bullets for evidence of impact, compare a draft with a job description, and see how a parser might read it. |
+| [Applications](https://talo-seven.vercel.app/#/applications) | Move roles through Saved, Applied, Interview, Offer, and Closed. Switch between the board, list, and Focus views. |
+| [Overview](https://talo-seven.vercel.app/#/dashboard) | Track a weekly goal and see which companies reached each stage of the funnel. |
+| Interview prep and outreach | Practice role-specific questions, find examples in a linked resume, draft messages, and download calendar reminders. |
 
-To reproduce the Vercel build locally, run these commands from the root.
+To connect your own resume to a role, choose **Save** in Resume Lab, then **Saved resumes → Link to job**. Select an existing application or create one.
 
-    npm --prefix lab ci --include=dev
-    npm --prefix lab run build
+## Where your data goes
 
-## Which version to run
+The [public app](https://talo-seven.vercel.app/) stores your workspace in the current browser on that device. No account is required. Before clearing browser data, save editable **JSON** backups of the resumes you want to keep and export applications as **CSV** in Settings. A resume backup contains one document and its target text.
 
-- The static app in `lab/` needs no credentials. It keeps personal records on this device.
-- The private hosted app uses the platform's verified ChatGPT identity and existing database. No extra sign-in provider runs behind that gateway.
-- The independent Git distribution also includes `google/`. This optional Node server runs the same app with direct Google sign-in, Auth.js sessions and its own SQLite file. Its README lists the required OAuth settings. Its database starts empty and has no connection to the private deployment.
+Feedback uses local rules. The recruiter and ATS views simulate a review and cannot predict a hiring decision. Talo leaves sending messages to you.
 
-## Run the standalone app
+## Run locally
 
-Use Node 24 and npm. From this repository run
+Use **Node.js 24** and **npm**. The standalone app needs no API keys or database.
 
-    cd lab
-    npm ci
-    npm test
-    npm run build
-    npm start
+```sh
+git clone https://github.com/amirimtiaz/Talo.git
+cd Talo
+npm --prefix lab ci
+npm --prefix lab run build
+npm --prefix lab start
+```
 
-Open http://127.0.0.1:5173/ in a browser. The standalone build uses that browser's storage. For the package API, style controls, import, scoring, ATS checks and template examples, see [the editor guide](lab/README.md). To install the component into another React app, run `npm pack` in `lab/`, install the resulting archive in the host and import the package and stylesheet. Keep the full bundle and its notices together. Review [font and distribution restrictions](lab/THIRD_PARTY.md) before sharing any build.
+Open [localhost on port 5173](http://127.0.0.1:5173/). Rebuild after editing the app. Run the following checks from the repository root.
 
-## Try a complete application
+```sh
+npm --prefix lab run typecheck
+npm test
+```
 
-1. Edit the sample or import a resume. Use **Save** to name a version. Changes to the draft leave that version intact.
-2. Under **Saved resumes**, choose **Link to job**. Add a company and role, or select an existing application. The application points to that exact version.
-3. Open **Applications** and move a role through Saved, Applied, Interview, Offer or Closed. Use the stage selector on a phone, or drag a card on desktop. Open a role to edit the contact, posting URL, next step, date and notes. **Follow-ups due** includes active roles due today or earlier in the device's local time. The tracker does not contact recruiters, sync mail or send automatic reminders.
-4. Use **Open linked resume** to bring a copy back into the editor. Save the revised copy under a new name. To delete a linked version, first remove or change the link on each application.
-5. Use **Export PDF** or **Saved resumes → PDF**. On supported phones use **Share / Save to Files**. The file menu also offers an editable JSON backup. Import that backup with **Open Talo JSON**. A resume backup contains the one document and its target text. It excludes the job tracker and other versions.
+## Documentation
 
-## Dashboard, contacts and follow-ups
+| Guide | Contents |
+| --- | --- |
+| [Resume Lab](lab/README.md) | React component API, templates, import formats, typography, scoring, and PDF layout |
+| [Google sign-in](google/README.md) | Optional Node server with Google OAuth, Auth.js sessions, and SQLite storage |
+| [Vercel configuration](vercel.json) | Build commands for the public app, which publishes only `lab/dist/` |
+| [Third-party notices](lab/THIRD_PARTY.md) | Font sources, dependency licenses, and company marks |
 
-- Select a date range in **Overview**. The funnel groups roles by the date tracking began. Each count includes roles that reached or passed that stage, including subsequently closed applications. Conversion rates use the previous stage as their denominator. Hover over or tap the chart to see companies and roles. Open a role directly or select a count to inspect every record in that stage. Correcting a role back to an earlier open stage resets downstream milestones. The app has no historical event log for records created before this upgrade. Until the first new edit, it uses the last edit as the tracking date for those roles.
-- In **Applications → Focus**, due tasks come first, followed by offers and interviews. A proposed step stays a suggestion until you accept it and save. Reopen the saved role to download an all-day calendar event. **Message** drafts outreach without sending it. **Interview** matches prompts to the role description and looks for related experience in the linked resume. These tools use local text rules.
-- The weekly goal counts dated submissions in the device's current Monday–Sunday week through today. Adjust a submission date in the application. Set the target in **Settings**, where you can also export applications as a CSV.
-- A company name matches against 258 bundled marks, including common name variations. Matching runs on the device. Upload a PNG, JPEG or WebP on the company field for an unlisted employer. The workspace reuses a saved logo on matching records. Initials appear when no image matches.
-- **Contacts** lists people on applications alongside independent network contacts. An application can copy contact information. Edits to the original contact leave those copies intact. Each role or person has one next step. **Follow-ups** shows overdue and upcoming tasks. Marking a task done clears its next step and date. It sends no messages.
-- Paste the posting under **Job description** and choose **Save & review resume for this role**. Review opens a copy of the linked version, or the current draft if unlinked. The ATS view is a local simulation. Save the revised document and choose the version to link.
-- Use **Ctrl+K** or **⌘K** to search across records. The nine template designs, early-career and professional examples, PDF and editable backup features remain available.
+<details>
+<summary><strong>Development and hosting notes</strong></summary>
 
-## Develop the hosted workspace
+The React and TypeScript client lives in [lab/src](lab/src). The editor uses the same layout calculations for its on-screen SVG and PDF export. To use it in another React project, run `npm pack` inside `lab/` and follow the [integration guide](lab/README.md).
 
-For the full application, start in the repository root. Install both locked dependency sets.
+The public deployment builds from the repository root using [vercel.json](vercel.json). The Google server and the hosted Worker are separate deployment options. Each has its own storage.
 
-    npm ci
-    npm --prefix lab ci
-    npm --prefix lab run typecheck
-    npx tsc --noEmit
-    npm test
-    npm run build
+### Hosted Worker
 
-The build prepares the client bundle under `public/talo/` and builds the Vinext app and Worker. For development use `npm run dev` and restart after changing the bundled editor source. Without an identity, local development uses device mode. The hosted production page requires sign-in.
+The [Worker](worker) serves the app through a trusted identity gateway. It requires a D1 database bound as `DB`. Apply the [migrations](drizzle/) in order. The [storage service](db/service.ts) scopes records to the signed-in owner, checks revisions, and protects linked resume versions from deletion.
 
-- The Worker expects a D1 database bound as `DB`. Provision storage for your own deployment and apply the migrations under `drizzle/` in order. Generate future changes with `npm run db:generate`. Keep previously deployed migration files unchanged.
-- The hosting gateway supplies the authenticated user ID. For a different hosting provider, replace the gateway identity lookup in `app/page.tsx`, `db/service.ts` and `db/attachment.ts` with verified server sessions. Never expose a server that trusts a client-supplied identity header.
-- The hosted editor retains the working draft in browser storage under the previous key. Explicit saves, applications, network contacts and preferences go to the signed-in account. Reopen a version under **Saved resumes** when switching devices. A browser draft is local to that browser profile. Avoid shared profiles for personal information.
-- On the first authenticated workspace request the server creates one member row with a verified identity, join time and available email. Opening a demo skips registration. The same member can open the workspace repeatedly without duplicate registrations.
-- The server scopes reads, writes and links to an owner. It checks revisions on edits and blocks deletion of linked versions. Each write is batched with a read, and the client checks the returned revision. Conflicts require a refresh and review. The email link opens a mail app with the contact address only.
-- The browser generates selectable PDFs and JSON. In account mode **Download** and **Open PDF** can make an authenticated, uncached round trip through `/api/export`. The handler returns the supplied bytes without storing the file. **Local download** and the native share sheet use the browser's file directly.
-- This is an individual job-search prototype. The server currently returns the owner's whole list after a write. Add pagination and a retention policy before supporting large shared workspaces.
+Before using another hosting provider, replace the gateway identity lookup in [the page](app/page.tsx), [workspace service](db/service.ts), and [export handler](db/attachment.ts) with verified server sessions. Never trust client-supplied identity headers. The working draft stays in the browser. Explicitly saved versions go to the account.
 
-## Tests
+Run these commands from the repository root for the Worker build.
 
-`npm test` runs the editor suite and the workspace tests. The latter use the checked-in SQL migrations with an in-memory SQLite adapter. They cover ownership, account round trips, job links, competing edits, blocked device storage and file responses. No production records or login credentials are needed.
+```sh
+npm ci
+npm --prefix lab ci
+npm --prefix lab run typecheck
+npx tsc --noEmit
+npm test
+npm run build
+```
+
+The [editor tests](lab/test) cover rendering, imports, and resume workflows. The [workspace tests](test/storage.test.ts) use an in-memory database to exercise account isolation, version conflicts, and linked records.
+
+</details>
