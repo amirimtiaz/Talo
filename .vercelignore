@@ -1,0 +1,15 @@
+.git
+.openai
+app
+db
+drizzle
+google
+lib
+public
+scripts
+test
+vendor
+worker
+lab/node_modules
+lab/lib
+lab/dist

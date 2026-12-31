@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798110515722,
+      "tag": "0000_abandoned_aqueduct",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798247322072,
+      "tag": "0001_talo_members",
+      "breakpoints": true
+    }
+  ]
+}

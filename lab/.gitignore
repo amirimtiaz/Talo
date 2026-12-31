@@ -1,0 +1,8 @@
+node_modules/
+lib/
+dist/
+.openai/*.log
+.sites-runtime/
+*.tsbuildinfo
+.env*
+.DS_Store
